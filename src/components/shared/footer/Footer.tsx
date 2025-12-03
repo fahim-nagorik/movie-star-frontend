@@ -7,7 +7,7 @@ import LegalSection from "./legal-section";
 
 export default function Footer() {
   return (
-    <footer className="py-16 px-4 bg-slate-950 border-t border-slate-800">
+    <footer className="py-16 px-4 bg-card border-t border-border">
       <div className="container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Logo and Description */}
@@ -24,12 +24,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <Separator className="my-8 bg-slate-800" />
+        <Separator className="my-8" />
 
         {/* Modern Bottom Section */}
         <div className="flex flex-col md:flex-row justify-center items-center">
           <div className="flex items-center space-x-6">
-            <p className="text-slate-400 text-sm">
+            <p className="text-muted-foreground text-sm">
               Copyright © {new Date().getFullYear()} Movie Star. All Rights Reserved
             </p>
           </div>

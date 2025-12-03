@@ -28,7 +28,7 @@ const InputOTPGroup = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center gap-5", className)}
+    className={cn("flex items-center gap-2 sm:gap-3 md:gap-5", className)}
     {...props}
   />
 ));
@@ -45,7 +45,7 @@ const InputOTPSlot = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "relative flex h-7 w-7 items-center justify-center rounded-sm border-2 border-gray-300 bg-white/90 backdrop-blur-sm text-md text-gray-900 font-semibold transition-all lg:h-10 lg:w-10",
+        "relative flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-sm border-2 border-gray-300 bg-white/90 backdrop-blur-sm text-xs sm:text-sm text-gray-900 font-semibold transition-all lg:h-10 lg:w-10 lg:text-base",
         isActive && "z-10 ring-2 ring-blue-500 ring-offset-2 border-blue-500",
         className
       )}

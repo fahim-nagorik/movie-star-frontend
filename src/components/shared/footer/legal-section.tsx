@@ -4,12 +4,12 @@ import React from "react";
 const LegalSection = () => {
   return (
     <div className="md:col-span-1">
-      <h3 className="text-white font-semibold mb-4">Legal Info</h3>
-      <ul className="space-y-2 text-slate-400">
+      <h3 className="text-foreground font-semibold mb-4">Legal Info</h3>
+      <ul className="space-y-2 text-muted-foreground">
         <li>
           <Link
             href="/privacy"
-            className="hover:text-white transition-colors text-sm"
+            className="hover:text-foreground transition-colors text-sm"
           >
             Privacy Policy
           </Link>
@@ -17,7 +17,7 @@ const LegalSection = () => {
         <li>
           <Link
             href="/terms"
-            className="hover:text-white transition-colors text-sm"
+            className="hover:text-foreground transition-colors text-sm"
           >
             Terms & Conditions
           </Link>

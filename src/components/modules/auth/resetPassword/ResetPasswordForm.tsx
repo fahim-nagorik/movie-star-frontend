@@ -73,14 +73,14 @@ export default function ResetPasswordForm() {
   return (
     <>
       <div className="space-y-2 text-center">
-        <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-3xl">
+        <h1 className="text-base sm:text-lg font-bold uppercase text-gray-900 lg:text-3xl">
           Create New password
         </h1>
-        <div className="space-y-4">
-          <p className="mb-8 mt-4 w-full rounded-md bg-white/90 p-3 text-gray-900 lg:text-xl backdrop-blur-sm">
+        <div className="space-y-3 sm:space-y-4">
+          <p className="mb-6 sm:mb-8 mt-3 sm:mt-4 w-full rounded-md bg-white/90 p-2 sm:p-3 text-gray-900 text-xs sm:text-sm lg:text-xl backdrop-blur-sm break-all">
             {email}
           </p>
-          <p className="text-center text-[11px] font-bold uppercase text-gray-800 lg:text-base">
+          <p className="text-center text-[10px] sm:text-[11px] font-bold uppercase text-gray-800 lg:text-base">
             Create a new, strong password that you don&apos;t use for other
             websites
           </p>
@@ -90,7 +90,7 @@ export default function ResetPasswordForm() {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex w-full flex-col gap-5"
+          className="flex w-full flex-col gap-4 sm:gap-5"
         >
           <FormField
             control={form.control}
@@ -109,7 +109,7 @@ export default function ResetPasswordForm() {
                       onClick={() => setShowPass(!showPass)}
                       className="text absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-gray-600"
                     >
-                      {showPass ? <EyeIcon /> : <EyeClosed />}
+                      {showPass ? <EyeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <EyeClosed className="h-4 w-4 sm:h-5 sm:w-5" />}
                     </div>
                   </div>
                 </FormControl>
@@ -136,7 +136,7 @@ export default function ResetPasswordForm() {
                       onClick={() => setShowConfirmPass(!showConfirmPass)}
                       className="text absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-gray-600"
                     >
-                      {showConfirmPass ? <EyeIcon /> : <EyeClosed />}
+                      {showConfirmPass ? <EyeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <EyeClosed className="h-4 w-4 sm:h-5 sm:w-5" />}
                     </div>
                   </div>
                 </FormControl>
@@ -154,12 +154,12 @@ export default function ResetPasswordForm() {
         </form>
       </Form>
       {error && (
-        <p className="text-xs text-destructive md:text-base">{error}</p>
+        <p className="text-xs text-destructive sm:text-sm md:text-base">{error}</p>
       )}
         <div className="flex items-center justify-center gap-2">
           <Link
             href="/login"
-            className="cursor-pointer text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
+            className="cursor-pointer text-xs sm:text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
           >
             Back to Login
           </Link>

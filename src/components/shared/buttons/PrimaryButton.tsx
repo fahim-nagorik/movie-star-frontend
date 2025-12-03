@@ -42,17 +42,17 @@ const PrimaryButton = ({
     >
       {isLoading ? (
         <div className="flex items-center gap-2">
-          <Loader className="h-4 w-4 animate-spin" />
-          <span>{loadingText}</span>
+          <Loader className="h-3 w-3 sm:h-4 sm:w-4 animate-spin" />
+          <span className="text-xs sm:text-sm">{loadingText}</span>
         </div>
       ) : (
         <div className="flex items-center gap-2 ">
           {Icon && arrowPosition === "left" && (
-            <Icon className="group-hover:translate-x-1 transition-transform font-bold" />
+            <Icon className="h-3 w-3 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform font-bold" />
           )}
-          <span>{btnText}</span>
+          <span className="text-xs sm:text-sm">{btnText}</span>
           {Icon && arrowPosition === "right" && (
-            <Icon className="!h-5 !w-5 group-hover:translate-x-1 transition-transform font-bold" />
+            <Icon className="h-3 w-3 sm:h-4 sm:w-4 sm:!h-5 sm:!w-5 group-hover:translate-x-1 transition-transform font-bold" />
           )}
         </div>
       )}

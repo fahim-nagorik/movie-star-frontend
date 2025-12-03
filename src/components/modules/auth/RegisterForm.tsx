@@ -61,14 +61,14 @@ const RegisterForm = () => {
 
   return (
     <>
-      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
+      <h1 className="text-base sm:text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
         Register
       </h1>
 
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex w-full flex-col gap-5"
+          className="flex w-full flex-col gap-4 sm:gap-5"
         >
           <FormField
             control={form.control}
@@ -112,7 +112,7 @@ const RegisterForm = () => {
                         onClick={() => setShowPass(!showPass)}
                         className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
-                        {showPass ? <EyeIcon /> : <EyeClosed />}
+                        {showPass ? <EyeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <EyeClosed className="h-4 w-4 sm:h-5 sm:w-5" />}
                       </div>
                     </div>
                   </FormControl>
@@ -139,7 +139,7 @@ const RegisterForm = () => {
                         onClick={() => setShowConfirmPass(!showConfirmPass)}
                         className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
-                        {showConfirmPass ? <EyeIcon /> : <EyeClosed />}
+                        {showConfirmPass ? <EyeIcon className="h-4 w-4 sm:h-5 sm:w-5" /> : <EyeClosed className="h-4 w-4 sm:h-5 sm:w-5" />}
                       </div>
                     </div>
                   </FormControl>

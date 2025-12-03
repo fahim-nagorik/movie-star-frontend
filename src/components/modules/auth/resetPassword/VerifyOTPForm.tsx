@@ -120,12 +120,12 @@ export default function VerifyOTPForm() {
   return (
     <>
       <div className="space-y-2 text-center">
-        <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-3xl">
+        <h1 className="text-base sm:text-lg font-bold uppercase text-gray-900 lg:text-3xl">
           Forget Password !
         </h1>
-        <p className="text-center text-[11px] font-bold uppercase text-gray-800 lg:text-base">
+        <p className="text-center text-[10px] sm:text-[11px] font-bold uppercase text-gray-800 lg:text-base">
           An email with a 6-digit verification code has been sent to{" "}
-          <span className="text-gray-900 font-semibold lowercase">{email?.toLowerCase()}</span>
+          <span className="text-gray-900 font-semibold lowercase break-all">{email?.toLowerCase()}</span>
         </p>
       </div>
 
@@ -141,30 +141,30 @@ export default function VerifyOTPForm() {
         </div>
 
         {error && (
-          <p className="text-xs text-destructive md:text-base">{error}</p>
+          <p className="text-xs text-destructive sm:text-sm md:text-base">{error}</p>
         )}
       </div>
       <div
-        className={`flex items-center justify-center gap-2 ${
+        className={`flex items-center justify-center gap-2 flex-wrap ${
           isSuspendedFailedOTP ? "hidden" : ""
         }`}
       >
-        <p className="text-[10px] font-bold uppercase text-gray-900 md:text-sm">
+        <p className="text-[9px] sm:text-[10px] font-bold uppercase text-gray-900 md:text-sm">
           Send the code again 00:{formattedCountDownVal}
         </p>
         <div
           onClick={() => handleResendOTP()}
-          className={`cursor-pointer text-[10px] text-blue-800 hover:text-blue-900 transition-colors font-semibold  hover:underline md:text-sm ${
+          className={`cursor-pointer text-[9px] sm:text-[10px] text-blue-800 hover:text-blue-900 transition-colors font-semibold  hover:underline md:text-sm ${
             countDownVal > 0 || isSuspendedFailedEmail ? "hidden" : ""
           }`}
         >
           Resend
         </div>
       </div>
-      <div className="flex items-center justify-center gap-2 mt-4">
+      <div className="flex items-center justify-center gap-2 mt-3 sm:mt-4">
         <Link
           href="/login"
-          className="cursor-pointer text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
+          className="cursor-pointer text-xs sm:text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
         >
           Skip for now
         </Link>

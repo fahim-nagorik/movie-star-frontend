@@ -76,14 +76,14 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
 
   return (
     <>
-      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
+      <h1 className="text-base sm:text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
         Sign In
       </h1>
 
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex w-full flex-col gap-10"
+          className="flex w-full flex-col gap-6 sm:gap-8 md:gap-10"
         >
           <FormField
             control={form.control}
@@ -115,7 +115,11 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
                         onClick={() => setShowPass(!showPass)}
                         className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
-                        {showPass ? <EyeIcon /> : <EyeClosed />}
+                        {showPass ? (
+                          <EyeIcon className="h-4 w-4 sm:h-5 sm:w-5" />
+                        ) : (
+                          <EyeClosed className="h-4 w-4 sm:h-5 sm:w-5" />
+                        )}
                       </div>
                     </div>
                   </FormControl>
@@ -125,10 +129,10 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
               )}
             />
 
-            <div className="absolute -top-6 flex w-full justify-end">
+            <div className="absolute -top-5 sm:-top-6 flex w-full justify-end">
               <Link
                 href={"/forget-password"}
-                className="cursor-pointer text-sm font-semibold text-blue-800 hover:text-blue-900 hover:underline"
+                className="cursor-pointer text-xs sm:text-sm font-semibold text-blue-800 hover:text-blue-900 hover:underline"
               >
                 Forgot Password?
               </Link>

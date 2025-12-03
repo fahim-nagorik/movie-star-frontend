@@ -75,10 +75,10 @@ const VerifyEmailForm = () => {
   return (
     <>
       <div className="space-y-2 text-center">
-        <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-3xl">
+        <h1 className="text-base sm:text-lg font-bold uppercase text-gray-900 lg:text-3xl">
           Verify E-mail !
         </h1>
-        <p className="text-center text-xs font-bold uppercase text-gray-800 lg:text-base">
+        <p className="text-center text-[10px] sm:text-xs font-bold uppercase text-gray-800 lg:text-base">
           Enter the email address associated with your account and we will send
           you an OTP to verify your email.
         </p>
@@ -87,7 +87,7 @@ const VerifyEmailForm = () => {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex w-full flex-col gap-5"
+          className="flex w-full flex-col gap-4 sm:gap-5"
         >
           <FormField
             control={form.control}
