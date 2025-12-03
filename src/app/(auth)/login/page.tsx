@@ -1,29 +1,17 @@
+import LoginForm from "@/components/modules/auth/LoginForm";
 import React from "react";
 
-const LoginPage = async ({
-  searchParams,
-}: {
-  searchParams: Promise<{ redirect?: string; cleanup?: string }>;
-}) => {
+interface LoginPageProps {
+  searchParams?: Promise<{ redirect?: string; cleanup?: string }>;
+}
+
+const LoginPage = async ({ searchParams }: LoginPageProps) => {
   const params = await searchParams;
-  const { redirect, cleanup } = params;
+  const { redirect, cleanup } = params || {};
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-white">Login</h1>
-        <p className="text-muted-foreground mt-2">
-          Login to your Movie Star account
-        </p>
-      </div>
-      <div className="text-sm text-muted-foreground">
-        <p>Login form implementation coming soon</p>
-        {redirect && <p>Redirect to: {redirect}</p>}
-        {cleanup && <p>Cleanup: {cleanup}</p>}
-      </div>
-    </div>
+    <LoginForm redirect={redirect as string} cleanup={cleanup as string} />
   );
 };
 
 export default LoginPage;
-

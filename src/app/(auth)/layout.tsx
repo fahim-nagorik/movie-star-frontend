@@ -1,3 +1,5 @@
+import Logo from "@/components/shared/logo/Logo";
+import { Card } from "@/components/ui/card";
 import { ReactNode } from "react";
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
@@ -18,18 +20,17 @@ const AuthLayout = ({ children }: { children: ReactNode }) => {
 
       {/* Header */}
       <div className="relative z-10 p-6">
-        <h1 className="text-2xl font-bold text-white">Movie Star</h1>
+        <Logo />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 flex-1 flex items-center justify-center px-4 pb-20">
-        <div className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl rounded-lg p-8">
+        <Card className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
           {children}
-        </div>
+        </Card>
       </div>
     </div>
   );
 };
 
 export default AuthLayout;
-
