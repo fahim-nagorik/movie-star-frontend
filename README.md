@@ -31,18 +31,18 @@ frontend/
 ### Prerequisites
 
 - Node.js (v18 or higher)
-- npm or yarn
+- pnpm (install with: `npm install -g pnpm`)
 
 ### Installation
 
 1. Install dependencies:
 ```bash
-npm install
+pnpm install
 ```
 
 2. Start the development server:
 ```bash
-npm run dev
+pnpm dev
 ```
 
 The frontend will be running on `http://localhost:3000`
@@ -51,10 +51,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the r
 
 ## Available Scripts
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
+- `pnpm dev` - Start development server
+- `pnpm build` - Build for production
+- `pnpm start` - Start production server
+- `pnpm lint` - Run ESLint
 
 ## Features
 

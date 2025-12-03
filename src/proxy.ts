@@ -3,7 +3,7 @@ import { getCurrentUser } from "./services/auth/getCurrentUser";
 
 const authRoutes = ["/login", "/register"];
 
-export const middleware = async (request: NextRequest) => {
+export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   const userInfo = await getCurrentUser();
@@ -32,7 +32,7 @@ export const middleware = async (request: NextRequest) => {
   }
 
   return NextResponse.next();
-};
+}
 
 export const config = {
   matcher: ["/login", "/register", "/dashboard/:path*"],
