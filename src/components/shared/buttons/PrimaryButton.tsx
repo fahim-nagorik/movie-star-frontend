@@ -37,7 +37,7 @@ const PrimaryButton = ({
       type={type}
       onClick={onClick}
       variant={variant}
-      className={`w-full text-black/80 transition-all duration-500 group ${className}`}
+      className={`w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white transition-all duration-500 group ${className}`}
       disabled={isLoading || isDisable}
     >
       {isLoading ? (

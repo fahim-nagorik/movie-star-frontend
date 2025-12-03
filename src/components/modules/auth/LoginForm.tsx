@@ -18,7 +18,6 @@ import { useRouter } from "next/navigation";
 import { loginUser } from "@/services/auth/login";
 import { toast } from "sonner";
 import { jwtDecode } from "jwt-decode";
-import { CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import AuthBottomPart from "./AuthBottomPart";
 
 interface ILoginFormProps {
@@ -79,79 +78,78 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
 
   return (
     <>
-      <CardHeader className="text-center space-y-3">
-        <CardTitle className="text-2xl font-bold text-white">Sign In</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit)}
-            className="flex w-full flex-col gap-5"
-          >
+      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl">
+        Sign In
+      </h1>
+
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex w-full flex-col gap-5"
+        >
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormControl>
+                  <Input
+                    placeholder="Enter your registered email"
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <div className="relative">
             <FormField
               control={form.control}
-              name="email"
+              name="password"
               render={({ field }) => (
-                <FormItem>
+                <FormItem className="relative">
                   <FormControl>
-                    <Input
-                      placeholder="Enter your registered email"
-                      {...field}
-                    />
+                    <div className="relative">
+                      <Input
+                        type={showPass ? "text" : "password"}
+                        placeholder="Enter your password"
+                        {...field}
+                      />
+                      <div
+                        onClick={() => setShowPass(!showPass)}
+                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+                      >
+                        {showPass ? <EyeIcon /> : <EyeClosed />}
+                      </div>
+                    </div>
                   </FormControl>
+
                   <FormMessage />
                 </FormItem>
               )}
             />
 
-            <div className="relative pt-3">
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem className="relative">
-                    <FormControl>
-                      <div className="relative">
-                        <Input
-                          type={showPass ? "text" : "password"}
-                          placeholder="Enter your password"
-                          {...field}
-                        />
-                        <div
-                          onClick={() => setShowPass(!showPass)}
-                          className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-black"
-                        >
-                          {showPass ? <EyeIcon /> : <EyeClosed />}
-                        </div>
-                      </div>
-                    </FormControl>
-
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <div className="absolute -top-3 flex w-full justify-end">
-                <Link
-                  href={"/forget-password"}
-                  className="cursor-pointer text-sm text-blue-400 hover:underline"
-                >
-                  Forgot Password?
-                </Link>
-              </div>
+            <div className="absolute -top-2 flex w-full justify-end">
+              <Link
+                href={"/forget-password"}
+                className="cursor-pointer text-sm text-blue-700 hover:text-blue-800 hover:underline"
+              >
+                Forgot Password?
+              </Link>
             </div>
+          </div>
 
-            <PrimaryButton
-              btnText="Sign In"
-              loadingText="Signing In..."
-              isLoading={isLoading}
-              type="submit"
-            />
-          </form>
-        </Form>
+          <PrimaryButton
+            btnText="Sign In"
+            loadingText="Signing In..."
+            isLoading={isLoading}
+            type="submit"
+          />
+        </form>
+      </Form>
 
-        <AuthBottomPart type="login" />
-      </CardContent>
+      <AuthBottomPart type="login" />
     </>
   );
 };

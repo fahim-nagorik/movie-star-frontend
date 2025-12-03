@@ -1,34 +1,25 @@
-import Logo from "@/components/shared/logo/Logo";
-import { Card } from "@/components/ui/card";
+import AuthNavbar from "@/components/shared/navbar/AuthNavbar";
 import { ReactNode } from "react";
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div
-          className="absolute bottom-20 right-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "2s" }}
-        ></div>
-        <div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl animate-pulse"
-          style={{ animationDelay: "4s" }}
-        ></div>
-      </div>
+    <div className="relative">
+      <AuthNavbar />
 
-      {/* Header */}
-      <div className="relative z-10 p-6">
-        <Logo />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-10 flex-1 flex items-center justify-center px-4 pb-20">
-        <Card className="w-full max-w-md bg-white/5 backdrop-blur-xl border border-white/10 shadow-2xl">
-          {children}
-        </Card>
-      </div>
+      <main
+        className="relative w-full h-full bg-cover bg-center"
+        style={{
+          backgroundImage: `url(/auth.webp)`,
+        }}
+      >
+        {/* Dark Overlay to Make Text More Visible */}
+        <div className="absolute top-0 left-0 w-full h-full bg-black/40 z-10" />
+        <div className="relative z-20 flex h-screen items-center justify-center mx-2">
+          <div className="flex max-w-sm flex-col items-center gap-10 rounded-xl bg-white/20 px-5 py-8 backdrop-blur-md md:max-w-md lg:max-w-xl lg:px-15 xl:max-w-2xl text-gray-900">
+            {children}
+          </div>
+        </div>
+      </main>
     </div>
   );
 };

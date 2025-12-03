@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCurrentUser } from "./services/auth/getCurrentUser";
 
-const authRoutes = ["/login", "/register"];
+const authRoutes = [
+  "/login",
+  "/register",
+  "/verify-email",
+  "/verify-email-otp",
+  "/forget-password",
+  "/verify-otp",
+  "/reset-password",
+];
 
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -35,6 +43,15 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/login", "/register", "/dashboard/:path*"],
+  matcher: [
+    "/login",
+    "/register",
+    "/verify-email",
+    "/verify-email-otp",
+    "/forget-password",
+    "/verify-otp",
+    "/reset-password",
+    "/dashboard/:path*",
+  ],
 };
 
