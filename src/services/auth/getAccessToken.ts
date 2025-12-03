@@ -5,7 +5,7 @@ import { cookies } from "next/headers";
 
 export const getAccessToken = async () => {
   try {
-    const refreshToken = (await cookies()).get("_ms_rt_")?.value;
+    const refreshToken = (await cookies()).get("_mvst_rt_")?.value;
     
     if (!refreshToken) {
       return { success: false, message: "No refresh token found" };
@@ -22,7 +22,7 @@ export const getAccessToken = async () => {
     const result = await res.json();
 
     if (result.success && result.data?.accessToken) {
-      (await cookies()).set("_ms_at_", result.data.accessToken, {
+      (await cookies()).set("_mvst_at_", result.data.accessToken, {
         secure: config.token.secure,
         httpOnly: config.token.accessHttpOnly,
         maxAge: config.token.accessMaxAge,

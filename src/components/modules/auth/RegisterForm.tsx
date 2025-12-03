@@ -49,7 +49,7 @@ const RegisterForm = () => {
       if (res?.success) {
         toast.success(res?.message);
         setEmail(data.email);
-        router.push("/verify-email");
+        router.push("/");
       } else toast.error(res?.message);
     } catch (error) {
       console.log(error);
@@ -61,7 +61,7 @@ const RegisterForm = () => {
 
   return (
     <>
-      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl">
+      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
         Register
       </h1>
 
@@ -110,7 +110,7 @@ const RegisterForm = () => {
                       />
                       <div
                         onClick={() => setShowPass(!showPass)}
-                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
                         {showPass ? <EyeIcon /> : <EyeClosed />}
                       </div>
@@ -137,7 +137,7 @@ const RegisterForm = () => {
                       />
                       <div
                         onClick={() => setShowConfirmPass(!showConfirmPass)}
-                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
                         {showConfirmPass ? <EyeIcon /> : <EyeClosed />}
                       </div>

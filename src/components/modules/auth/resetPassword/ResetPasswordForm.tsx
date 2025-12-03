@@ -156,14 +156,14 @@ export default function ResetPasswordForm() {
       {error && (
         <p className="text-xs text-destructive md:text-base">{error}</p>
       )}
-      <div className="flex items-center justify-center gap-2">
-        <Link
-          href="/login"
-          className="cursor-pointer text-sm font-bold uppercase text-blue-700 hover:text-blue-800 hover:underline"
-        >
-          Back to Login
-        </Link>
-      </div>
+        <div className="flex items-center justify-center gap-2">
+          <Link
+            href="/login"
+            className="cursor-pointer text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
+          >
+            Back to Login
+          </Link>
+        </div>
     </>
   );
 }

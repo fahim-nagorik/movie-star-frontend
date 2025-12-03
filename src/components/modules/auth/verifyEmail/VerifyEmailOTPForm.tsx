@@ -115,11 +115,11 @@ export default function VerifyEmailOTPForm() {
     <>
       <div className="space-y-2 text-center">
         <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-3xl">
-          Verify E-mail !
+          Verify OTP
         </h1>
         <p className="text-center text-[11px] font-bold uppercase text-gray-800 lg:text-base">
           An email with a 6-digit verification code has been sent to{" "}
-          <span className="text-blue-700 font-bold">{email}</span>
+          <span className="text-gray-900 font-semibold lowercase">{email?.toLowerCase()}</span>
         </p>
       </div>
 
@@ -143,12 +143,12 @@ export default function VerifyEmailOTPForm() {
           isSuspendedFailedOTP ? "hidden" : ""
         }`}
       >
-        <p className="text-[10px] font-bold uppercase text-gray-800 md:text-sm">
+        <p className="text-[10px] font-bold uppercase text-gray-900 md:text-sm">
           Send the code again 00:{formattedCountDownVal}
         </p>
         <div
           onClick={() => handleResendOTP()}
-          className={`cursor-pointer text-[10px] text-blue-700 hover:text-blue-800 transition-colors font-semibold  hover:underline md:text-sm ${
+          className={`cursor-pointer text-[10px] text-blue-800 hover:text-blue-900 transition-colors font-semibold  hover:underline md:text-sm ${
             countDownVal > 0 || isSuspendedFailedEmail ? "hidden" : ""
           }`}
         >

@@ -17,7 +17,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { loginUser } from "@/services/auth/login";
 import { toast } from "sonner";
-import { jwtDecode } from "jwt-decode";
 import AuthBottomPart from "./AuthBottomPart";
 
 interface ILoginFormProps {
@@ -45,8 +44,7 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
     try {
       const res = await loginUser(data);
       if (res.success) {
-        const currUser: any = jwtDecode(res.data.accessToken);
-        const roleBasedPath = "/dashboard";
+        const roleBasedPath = "/";
 
         const redirecUrl = redirect || roleBasedPath;
 
@@ -78,14 +76,14 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
 
   return (
     <>
-      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl">
+      <h1 className="text-lg font-bold uppercase text-gray-900 lg:text-2xl text-center">
         Sign In
       </h1>
 
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="flex w-full flex-col gap-5"
+          className="flex w-full flex-col gap-10"
         >
           <FormField
             control={form.control}
@@ -93,10 +91,7 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
             render={({ field }) => (
               <FormItem>
                 <FormControl>
-                  <Input
-                    placeholder="Enter your registered email"
-                    {...field}
-                  />
+                  <Input placeholder="Enter your registered email" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -118,7 +113,7 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
                       />
                       <div
                         onClick={() => setShowPass(!showPass)}
-                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-600"
+                        className="text cursor-pointer absolute right-2 top-1/2 -translate-y-1/2 text-gray-800"
                       >
                         {showPass ? <EyeIcon /> : <EyeClosed />}
                       </div>
@@ -130,10 +125,10 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
               )}
             />
 
-            <div className="absolute -top-2 flex w-full justify-end">
+            <div className="absolute -top-6 flex w-full justify-end">
               <Link
                 href={"/forget-password"}
-                className="cursor-pointer text-sm text-blue-700 hover:text-blue-800 hover:underline"
+                className="cursor-pointer text-sm font-semibold text-blue-800 hover:text-blue-900 hover:underline"
               >
                 Forgot Password?
               </Link>

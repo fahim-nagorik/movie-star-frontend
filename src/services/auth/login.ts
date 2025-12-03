@@ -17,12 +17,12 @@ export const loginUser = async (userData: FieldValues) => {
 
     const result = await res.json();
     if (result.success) {
-      (await cookies()).set("_ms_at_", result.data.accessToken, {
+      (await cookies()).set("_mvst_at_", result.data.accessToken, {
         secure: config.token.secure,
         httpOnly: config.token.accessHttpOnly,
         maxAge: config.token.accessMaxAge,
       });
-      (await cookies()).set("_ms_rt_", result.data.refreshToken, {
+      (await cookies()).set("_mvst_rt_", result.data.refreshToken, {
         secure: config.token.secure,
         httpOnly: config.token.refreshHttpOnly,
         maxAge: config.token.refreshMaxAge,

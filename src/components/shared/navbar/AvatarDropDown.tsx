@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { logOut } from "@/services/auth/logOut";
 import { useEffect, useState } from "react";
 import { getCurrentUser } from "@/services/auth/getCurrentUser";
+import { toast } from "sonner";
 
 export function AvatarDropDown() {
   const router = useRouter();
@@ -32,7 +33,11 @@ export function AvatarDropDown() {
   }, []);
 
   const handleLogout = async () => {
-    await logOut();
+    const result = await logOut();
+    if (result.success) {
+      toast.success(result.message);
+      router.push("/");
+    }
   };
 
   if (!user) return null;

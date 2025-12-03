@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { InputOTPForm } from "./InputOTPForm";
 import { useForgotPassEmailOTP } from "@/stores/forgetPssEmailOTP";
 import { toast } from "sonner";
+import Link from "next/link";
 
 import { postWithFieldValues } from "@/services/core/postWithFieldValues";
 export default function VerifyOTPForm() {
@@ -124,7 +125,7 @@ export default function VerifyOTPForm() {
         </h1>
         <p className="text-center text-[11px] font-bold uppercase text-gray-800 lg:text-base">
           An email with a 6-digit verification code has been sent to{" "}
-          <span className="text-blue-700 font-bold">{email}</span>
+          <span className="text-gray-900 font-semibold lowercase">{email?.toLowerCase()}</span>
         </p>
       </div>
 
@@ -148,17 +149,25 @@ export default function VerifyOTPForm() {
           isSuspendedFailedOTP ? "hidden" : ""
         }`}
       >
-        <p className="text-[10px] font-bold uppercase text-gray-800 md:text-sm">
+        <p className="text-[10px] font-bold uppercase text-gray-900 md:text-sm">
           Send the code again 00:{formattedCountDownVal}
         </p>
         <div
           onClick={() => handleResendOTP()}
-          className={`cursor-pointer text-[10px] text-blue-700 hover:text-blue-800 transition-colors font-semibold  hover:underline md:text-sm ${
+          className={`cursor-pointer text-[10px] text-blue-800 hover:text-blue-900 transition-colors font-semibold  hover:underline md:text-sm ${
             countDownVal > 0 || isSuspendedFailedEmail ? "hidden" : ""
           }`}
         >
           Resend
         </div>
+      </div>
+      <div className="flex items-center justify-center gap-2 mt-4">
+        <Link
+          href="/login"
+          className="cursor-pointer text-sm font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline"
+        >
+          Skip for now
+        </Link>
       </div>
     </>
   );

@@ -115,12 +115,12 @@ const ForgetPasswordForm = () => {
       </Form>
 
       <div className="flex items-center justify-center gap-2">
-        <p className="text-[11px] font-bold uppercase text-gray-800 sm:text-xs md:text-sm">
+        <p className="text-[11px] font-bold uppercase text-gray-900 sm:text-xs md:text-sm">
           Don&apos;t have an account?
         </p>
         <Link
           href={"/register"}
-          className="cursor-pointer text-blue-700 hover:text-blue-800 transition-colors font-semibold"
+          className="cursor-pointer text-[11px] font-bold uppercase text-blue-800 hover:text-blue-900 hover:underline sm:text-xs md:text-sm"
         >
           Register
         </Link>

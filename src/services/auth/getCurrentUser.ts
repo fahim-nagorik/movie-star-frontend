@@ -3,7 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import { cookies } from "next/headers";
 
 export const getCurrentUser = async () => {
-  const accessToken = (await cookies()).get("_ms_at_")?.value;
+  const accessToken = (await cookies()).get("_mvst_at_")?.value;
 
   let decodedData = null;
   if (accessToken) {
