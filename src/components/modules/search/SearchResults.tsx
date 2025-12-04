@@ -44,7 +44,7 @@ export function SearchResults({
       )}
 
       {/* Movie Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+      <div className="grid gap-4 grid-cols-[repeat(auto-fill,minmax(200px,1fr))] w-full">
         {movies.map((movie) => (
           <PopularCard key={movie.id} media={movie} />
         ))}

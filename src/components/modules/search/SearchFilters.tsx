@@ -168,7 +168,7 @@ export function SearchFilters({
               onPriceTypeChange(value === "all" ? undefined : (value as "buy" | "rent"))
             }
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="All" />
             </SelectTrigger>
             <SelectContent>
@@ -190,7 +190,7 @@ export function SearchFilters({
               onMinRatingChange(value === "all" ? undefined : Number(value))
             }
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="All" />
             </SelectTrigger>
             <SelectContent>
@@ -215,7 +215,7 @@ export function SearchFilters({
               onMinYearChange(value === "all" ? undefined : Number(value))
             }
           >
-            <SelectTrigger>
+            <SelectTrigger className="w-full">
               <SelectValue placeholder="All" />
             </SelectTrigger>
             <SelectContent className="max-h-[200px]">

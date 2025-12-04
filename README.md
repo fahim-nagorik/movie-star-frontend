@@ -102,6 +102,14 @@ The frontend will be running on `http://localhost:3000`
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see the result.
 
+### Default Admin Credentials
+
+After running the backend seed script (`npm run prisma:seed`), you can login with:
+- **Email**: `admin@nagorik.com`
+- **Password**: `111111`
+- **Role**: ADMIN
+- **Email Status**: Verified
+
 ## Available Scripts
 
 - `pnpm dev` - Start development server
