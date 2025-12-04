@@ -19,7 +19,7 @@ const TrendingSection = ({ medias }: ITrendingSectionProps) => {
         <h2 className="text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold text-foreground">
           Most Popular Ones
         </h2>
-        <Link href="/movies">
+        <Link href="/search">
           <PrimaryButton
             variant="outline"
             btnText="See All"

@@ -19,7 +19,7 @@ const RecommendedSection = ({ medias }: IRecommendedSectionProps) => {
         <h2 className="text-lg md:text-xl text-primary lg:text-2xl xl:text-3xl font-bold">
           Recommended
         </h2>
-        <Link href="/movies">
+        <Link href="/search">
           <PrimaryButton
             variant="outline"
             btnText="See All"
