@@ -22,6 +22,7 @@ import { useUserStore } from "@/stores/auth";
 import { jwtDecode } from "jwt-decode";
 import { IJwtPayload } from "@/app/types/jwt.type";
 import { getCurrentUser } from "@/services/auth/getCurrentUser";
+import { useVerifyEmail } from "@/stores/verifyEmail";
 
 interface ILoginFormProps {
   redirect?: string;
@@ -33,6 +34,7 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
   const { setUser } = useUserStore();
+  const { setEmail: setVerifyEmail } = useVerifyEmail();
 
   const form = useForm({
     resolver: zodResolver(loginUserSchema),
@@ -85,7 +87,18 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
           toast.error("Failed to decode user information");
         }
       } else {
-        toast.error(res.message);
+        // Check if error is about email not being verified
+        if (res.message?.toLowerCase().includes("email is not verified")) {
+          // Store email and redirect to verify email page
+          const email = form.getValues("email");
+          if (email) {
+            setVerifyEmail(email);
+          }
+          toast.error(res.message);
+          router.push("/verify-email");
+        } else {
+          toast.error(res.message);
+        }
       }
     } catch (error) {
       console.log(error);

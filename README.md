@@ -168,15 +168,16 @@ After running the backend seed script (`npm run prisma:seed`), you can login wit
 
 ### Registration Flow
 1. User fills registration form (name, email, password)
-2. On success, redirects to home page
-3. Email verification can be done later
+2. On success, email is stored and user is redirected to verify email page
+3. User must verify their email before they can access protected features
 
 ### Login Flow
 1. User enters email and password
-2. On success, receives access and refresh tokens (stored in cookies)
-3. User role is determined from JWT token
-4. Admin users are redirected to `/dashboard/admin/movies`
-5. Regular users are redirected to `/dashboard/user`
+2. If email is not verified, user is redirected to `/verify-email` with email pre-filled
+3. On success, receives access and refresh tokens (stored in cookies)
+4. User role is determined from JWT token
+5. Admin users are redirected to `/dashboard/admin/movies`
+6. Regular users are redirected to `/dashboard/user`
 
 ### Email Verification Flow
 1. User requests email verification

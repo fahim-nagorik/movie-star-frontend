@@ -47,9 +47,9 @@ const RegisterForm = () => {
       const res = await registerUser(rest);
 
       if (res?.success) {
-        toast.success(res?.message);
+        toast.success(res?.message || "Registration successful! Please verify your email.");
         setEmail(data.email);
-        router.push("/");
+        router.push("/verify-email");
       } else toast.error(res?.message);
     } catch (error) {
       console.log(error);
