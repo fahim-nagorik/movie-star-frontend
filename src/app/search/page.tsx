@@ -9,6 +9,7 @@ import { SearchResults } from "@/components/modules/search/SearchResults";
 import { usePublicMovieSearchQuery } from "@/hooks/queries/usePublicMovieSearch";
 import { Genre, StreamingPlatform, PriceType } from "@/types/media";
 import { Loader2 } from "lucide-react";
+import { MovieCardGridSkeleton } from "@/components/shared/skeletons";
 
 function SearchPageContent() {
   const searchParams = useSearchParams();
@@ -106,8 +107,9 @@ function SearchPageContent() {
           {/* Results */}
           <div className="flex-1">
             {isLoading ? (
-              <div className="flex justify-center items-center py-16">
-                <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+              <div className="space-y-6">
+                <div className="h-5 w-48 bg-muted animate-pulse rounded" />
+                <MovieCardGridSkeleton count={12} />
               </div>
             ) : (
               <SearchResults

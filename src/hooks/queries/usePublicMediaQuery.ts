@@ -46,3 +46,14 @@ export const useRecommendedMediaQuery = () => {
   });
 };
 
+// Query for single movie by ID
+export const useSingleMovieQuery = (id: string | undefined) => {
+  return useBaseQuery<IMedia>({
+    queryKey: ["media", "single", id],
+    endpoint: id ? `media/single-public/${id}` : "",
+    context: "movie details",
+    requiresAuth: false,
+    queryConfig: QUERY_CONFIG.STANDARD,
+    enabled: !!id,
+  });
+};

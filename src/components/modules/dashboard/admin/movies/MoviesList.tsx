@@ -28,6 +28,7 @@ import {
   useDeleteMovieMutation,
 } from "@/hooks/queries/useAdminMovieQuery";
 import { IMedia } from "@/types";
+import { MovieListSkeleton } from "@/components/shared/skeletons";
 
 export function MoviesList() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -95,9 +96,7 @@ export function MoviesList() {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center items-center py-8">
-          <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
-        </div>
+        <MovieListSkeleton count={10} />
       ) : movies.length === 0 ? (
         <div className="text-center py-8 text-muted-foreground">
           No movies found
