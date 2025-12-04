@@ -14,6 +14,8 @@ Frontend application for Movie Star - A movie renting website built with Next.js
 - **Sonner** - Toast notifications
 - **jwt-decode** - JWT token decoding
 - **input-otp** - OTP input component
+- **TanStack Query** - Data fetching and state management
+- **next-themes** - Theme management (light/dark mode)
 - **ESLint** - Code linting
 
 ## Project Structure
@@ -31,20 +33,35 @@ frontend/
 │   │   │   ├── forget-password/
 │   │   │   ├── verify-otp/
 │   │   │   └── reset-password/
+│   │   ├── dashboard/       # Dashboard routes
+│   │   │   ├── admin/       # Admin dashboard
+│   │   │   │   ├── movies/  # Movie management
+│   │   │   │   └── page.tsx # Admin dashboard home
+│   │   │   └── user/        # User dashboard
+│   │   ├── api/             # Next.js API routes
+│   │   │   └── admin/       # Admin API routes (proxy)
 │   │   ├── layout.tsx       # Root layout
 │   │   ├── page.tsx         # Home page
 │   │   └── globals.css      # Global styles
 │   ├── components/
 │   │   ├── modules/
-│   │   │   └── auth/        # Authentication components
+│   │   │   ├── auth/        # Authentication components
+│   │   │   └── dashboard/   # Dashboard components
+│   │   │       └── admin/   # Admin dashboard components
 │   │   ├── shared/          # Shared components (Navbar, Footer, etc.)
 │   │   └── ui/              # shadcn/ui components
 │   ├── services/
-│   │   └── auth/            # Authentication services
+│   │   ├── auth/            # Authentication services
+│   │   └── admin/           # Admin services
+│   ├── hooks/
+│   │   ├── queries/         # TanStack Query hooks
+│   │   │   ├── base/        # Base query hooks
+│   │   │   └── useAdminMovieQuery.ts
+│   │   └── useHydrateUser.ts # User hydration hook
 │   ├── stores/              # Zustand stores
 │   ├── schemas/             # Zod validation schemas
 │   ├── config/              # Configuration files
-│   └── proxy.ts             # Next.js proxy for route protection
+│   └── types/               # TypeScript types
 ├── public/
 │   └── auth.webp            # Background image for auth pages
 ├── .eslintrc.json          # ESLint configuration
@@ -96,26 +113,48 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the r
 
 ### Authentication
 - **User Registration** - Register with email, name, and password
-- **User Login** - Login with email and password
+- **User Login** - Login with email and password with role-based redirection
 - **Email Verification** - OTP-based email verification
 - **Password Reset** - Forget password flow with OTP verification
 - **JWT Authentication** - Access and refresh token management
-- **Protected Routes** - Automatic route protection via proxy
+- **Protected Routes** - Automatic route protection via middleware
 - **Session Management** - Cookie-based token storage
+- **Auth Page Protection** - Prevents logged-in users from accessing login/register pages
+- **Role-Based Routing** - Admin users redirected to admin dashboard, regular users to user dashboard
 
 ### UI/UX
 - **Glassmorphism Design** - Modern frosted glass effect on auth pages
+- **Theme System** - Light/dark mode toggle (not available on auth pages)
 - **Responsive Design** - Mobile-first responsive layout
 - **Form Validation** - Real-time validation with Zod and React Hook Form
 - **Toast Notifications** - User feedback with Sonner
 - **Loading States** - Visual feedback during async operations
+- **Debounced Search** - Optimized search with 500ms debounce delay
+
+### Admin Dashboard
+- **Movie Management** - Full CRUD operations for movies
+- **Movie List** - Paginated movie listing with search functionality
+- **Movie Form** - Create and edit movies with validation
+- **Image Upload** - Support for poster image uploads via Cloudinary
+- **Role-Based Access** - Admin-only access with automatic redirects
+- **Theme Support** - Theme toggle in admin dashboard
+
+### Home Page
+- **Banner Carousel** - Featured movies carousel
+- **Trending Section** - Trending movies display
+- **Top Rated Section** - Top rated movies
+- **Recommended Section** - Recommended movies
+- **Movie Cards** - Responsive movie cards with poster images
 
 ### Technical
 - **App Router** - Next.js 16 App Router for routing
 - **TypeScript** - Full TypeScript support
 - **Tailwind CSS v4** - Modern utility-first CSS
 - **shadcn/ui** - Accessible UI components
+- **TanStack Query** - Data fetching, caching, and state management
 - **Server Actions** - Secure server-side authentication
+- **Next.js API Routes** - Proxy routes for authenticated requests
+- **Image Optimization** - Next.js Image component with Cloudinary support
 - **ESLint** - Code quality and consistency
 
 ## Authentication Flow
@@ -128,7 +167,9 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the r
 ### Login Flow
 1. User enters email and password
 2. On success, receives access and refresh tokens (stored in cookies)
-3. Redirects to home page
+3. User role is determined from JWT token
+4. Admin users are redirected to `/dashboard/admin/movies`
+5. Regular users are redirected to `/dashboard/user`
 
 ### Email Verification Flow
 1. User requests email verification
@@ -148,6 +189,22 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to see the r
 Authentication tokens are stored in HTTP-only cookies:
 - `_mvst_at_` - Access token (15 minutes expiry)
 - `_mvst_rt_` - Refresh token (7 days expiry)
+
+## Data Fetching
+
+The application uses TanStack Query for data fetching:
+- **Public Data** - Home page movie listings use TanStack Query
+- **Admin Data** - Admin operations use TanStack Query with authenticated API routes
+- **Caching** - Automatic caching and refetching
+- **Optimistic Updates** - Immediate UI updates for better UX
+
+## Theme System
+
+The application supports light/dark mode:
+- **Theme Toggle** - Available in navbar and admin sidebar
+- **Persistent** - Theme preference is saved in localStorage
+- **Not on Auth Pages** - Theme toggle is hidden on authentication pages
+- **Theme-Aware Components** - All UI components adapt to theme changes
 
 ## Learn More
 

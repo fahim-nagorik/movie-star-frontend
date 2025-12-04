@@ -1,7 +1,46 @@
+"use client";
+
 import AuthNavbar from "@/components/shared/navbar/AuthNavbar";
-import { ReactNode } from "react";
+import { ReactNode, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { useHydrateUser } from "@/hooks/useHydrateUser";
 
 const AuthLayout = ({ children }: { children: ReactNode }) => {
+  const { user, isLoading } = useHydrateUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    // Don't redirect while loading user data
+    if (isLoading) {
+      return;
+    }
+
+    // If user is logged in, redirect based on role
+    if (user) {
+      if (user.role === "ADMIN") {
+        router.replace("/dashboard/admin/movies");
+      } else {
+        router.replace("/dashboard/user");
+      }
+    }
+  }, [user, isLoading, router]);
+
+  // Show loading while checking authentication
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-center">
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // If user is logged in, don't render auth pages (redirect is happening)
+  if (user) {
+    return null;
+  }
+
   return (
     <div className="relative">
       <AuthNavbar />

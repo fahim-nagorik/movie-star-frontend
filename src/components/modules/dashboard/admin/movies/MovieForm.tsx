@@ -103,6 +103,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
     formState: { errors },
     setValue,
     watch,
+    reset,
   } = useForm<MovieFormData>({
     resolver: zodResolver(movieSchema),
     defaultValues: {
@@ -119,25 +120,28 @@ export function MovieForm({ movieId }: MovieFormProps) {
   useEffect(() => {
     if (movieData && !isNew) {
       const movie = movieData;
-      setValue("title", movie.title);
-      setValue("description", movie.description);
-      setValue("posterUrl", movie.posterUrl);
-      setValue("releaseYear", movie.releaseYear);
-      setValue("rating", movie.rating || 0);
-      setValue("price", movie.price);
-      setValue("priceType", movie.priceType);
-      setValue("discount", movie.discount ?? undefined);
-      setValue(
-        "discountType",
-        (movie.discountType as "percentage" | "fixed") ?? undefined
-      );
-      setValue("isActive", movie.isActive);
-      setValue(
-        "discountExpiry",
-        movie.discountExpiry
+      
+      // Reset form with all values at once to ensure Select components receive values
+      reset({
+        title: movie.title,
+        description: movie.description,
+        posterUrl: movie.posterUrl,
+        releaseYear: movie.releaseYear,
+        rating: movie.rating || 0,
+        price: movie.price,
+        priceType: movie.priceType as "buy" | "rent",
+        discount: movie.discount ?? undefined,
+        discountType: (movie.discountType as "percentage" | "fixed") ?? undefined,
+        isActive: movie.isActive,
+        discountExpiry: movie.discountExpiry
           ? new Date(movie.discountExpiry).toISOString().split("T")[0]
-          : undefined
-      );
+          : undefined,
+        genre: movie.genre || [],
+        director: movie.director || [],
+        cast: movie.cast || [],
+        streamingPlatform: movie.streamingPlatform || [],
+        accessLink: movie.accessLink || [],
+      });
 
       setSelectedGenres(movie.genre || []);
       setSelectedPlatforms(movie.streamingPlatform || []);
@@ -145,7 +149,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
       setCast(movie.cast || [""]);
       setAccessLinks(movie.accessLink || [""]);
     }
-  }, [movieData, isNew, setValue]);
+  }, [movieData, isNew, reset]);
 
   const onSubmit = async (data: MovieFormData) => {
     // Validate that either posterUrl or file is provided
@@ -347,7 +351,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
           <div className="space-y-2">
             <Label htmlFor="priceType">Price Type *</Label>
             <Select
-              value={watch("priceType")}
+              value={watch("priceType") || ""}
               onValueChange={(value) => setValue("priceType", value as "buy" | "rent")}
             >
               <SelectTrigger>
@@ -486,6 +490,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
                   type="button"
                   variant="outline"
                   onClick={() => setDirectors([...directors, ""])}
+                  disabled={director.trim() === ""}
                 >
                   Add
                 </Button>
@@ -515,6 +520,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
                   type="button"
                   variant="outline"
                   onClick={() => setCast([...cast, ""])}
+                  disabled={member.trim() === ""}
                 >
                   Add
                 </Button>
@@ -579,6 +585,7 @@ export function MovieForm({ movieId }: MovieFormProps) {
                   type="button"
                   variant="outline"
                   onClick={() => setAccessLinks([...accessLinks, ""])}
+                  disabled={link.trim() === ""}
                 >
                   Add
                 </Button>

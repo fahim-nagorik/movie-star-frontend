@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -33,10 +33,21 @@ export function MoviesList() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState<IMedia | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [page, setPage] = useState(1);
   const router = useRouter();
 
-  const { data, isLoading } = useGetAllMoviesQuery(page, 10, searchTerm);
+  // Debounce search term
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearchTerm(searchTerm);
+      setPage(1); // Reset to first page when search changes
+    }, 500); // 500ms delay
+
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  const { data, isLoading } = useGetAllMoviesQuery(page, 10, debouncedSearchTerm);
   const deleteMutation = useDeleteMovieMutation();
 
   const movies = data?.data || [];
@@ -77,10 +88,7 @@ export function MoviesList() {
           <Input
             placeholder="Search movies..."
             value={searchTerm}
-            onChange={(e) => {
-              setSearchTerm(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => setSearchTerm(e.target.value)}
             className="pl-9"
           />
         </div>
