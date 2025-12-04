@@ -14,7 +14,7 @@ export function PopularCard({ media }: IPopularCardProps) {
 
   return (
     <Card 
-      className="overflow-hidden hover:shadow-lg transition-all cursor-pointer group bg-card border-border"
+      className="overflow-hidden hover:shadow-lg transition-all cursor-pointer group bg-card border-border p-0 gap-0"
       onClick={() => router.push(`/media/${media.id}`)}
     >
       <div className="relative aspect-[2/3] overflow-hidden">

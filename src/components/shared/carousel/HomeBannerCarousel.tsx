@@ -49,9 +49,9 @@ export function HomeBannerCarousel({ bannerMedias }: IHomeBannerCarouselProps) {
         {bannerMedias?.map((media, index) => (
           <CarouselItem key={index}>
             <Card className="border-0 shadow-none bg-transparent">
-              <CardContent className="flex flex-col lg:flex-row gap-6 p-0">
+              <CardContent className="flex flex-col lg:flex-row gap-6 p-0 relative">
                 {/* Poster */}
-                <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-[4/5] rounded-lg overflow-hidden">
+                <div className="relative w-full lg:w-1/2 aspect-video lg:aspect-[16/9] rounded-lg overflow-hidden">
                   <Image
                     src={media.posterUrl!}
                     alt={media.title ?? "banner"}
@@ -70,7 +70,13 @@ export function HomeBannerCarousel({ bannerMedias }: IHomeBannerCarouselProps) {
                 </div>
 
                 {/* Info */}
-                <div className="w-full lg:w-1/2 flex flex-col justify-center space-y-4">
+                <div className="w-full lg:w-1/2 flex flex-col justify-end space-y-4 relative">
+                  {/* Navigation Arrows - Top Right */}
+                  <div className="absolute top-0 right-0 flex gap-2 z-10">
+                    <CarouselPrevious className="relative left-0 right-0 top-0 translate-y-0" />
+                    <CarouselNext className="relative left-0 right-0 top-0 translate-y-0" />
+                  </div>
+
                   <div>
                     <h2 className="text-2xl lg:text-4xl font-bold mb-2 text-foreground">
                       {media.title}
@@ -113,9 +119,6 @@ export function HomeBannerCarousel({ bannerMedias }: IHomeBannerCarouselProps) {
           </CarouselItem>
         ))}
       </CarouselContent>
-
-      <CarouselPrevious className="left-4" />
-      <CarouselNext className="right-4" />
     </Carousel>
   );
 }
