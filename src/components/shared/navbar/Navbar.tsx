@@ -1,12 +1,14 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Logo from "../logo/Logo";
 import { AvatarDropDown } from "./AvatarDropDown";
-import { getCurrentUser } from "@/services/auth/getCurrentUser";
 import { ThemeToggle } from "../theme/ThemeToggle";
+import { useHydrateUser } from "@/hooks/useHydrateUser";
 
-export default async function Navigation() {
-  const user = await getCurrentUser();
+export default function Navigation() {
+  const { user } = useHydrateUser();
   
   return (
     <nav className="border-b border-border/40 backdrop-blur-sm bg-background/80 sticky top-0 z-50">

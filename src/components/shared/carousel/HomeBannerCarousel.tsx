@@ -72,7 +72,7 @@ export function HomeBannerCarousel({ bannerMedias }: IHomeBannerCarouselProps) {
                 {/* Info */}
                 <div className="w-full lg:w-1/2 flex flex-col justify-center space-y-4">
                   <div>
-                    <h2 className="text-2xl lg:text-4xl font-bold mb-2">
+                    <h2 className="text-2xl lg:text-4xl font-bold mb-2 text-foreground">
                       {media.title}
                     </h2>
                     <p className="text-muted-foreground">{media.releaseYear}</p>
@@ -97,7 +97,7 @@ export function HomeBannerCarousel({ bannerMedias }: IHomeBannerCarouselProps) {
                   {/* Cast */}
                   {media.cast && media.cast.length > 0 && (
                     <div>
-                      <p className="text-sm font-medium mb-2">Cast</p>
+                      <p className="text-sm font-medium mb-2 text-foreground">Cast</p>
                       <div className="flex flex-wrap gap-2">
                         {media.cast.slice(0, 5).map((member, i) => (
                           <Badge key={i} variant="secondary">

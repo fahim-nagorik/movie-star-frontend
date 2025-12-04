@@ -1,0 +1,29 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { IJwtPayload } from "@/app/types/jwt.type";
+import { useUserStore } from "@/stores/auth";
+import { getCurrentUser } from "@/services/auth/getCurrentUser";
+
+export const useHydrateUser = () => {
+  const { user, setUser, clearUser } = useUserStore();
+  const [hasFetched, setHasFetched] = useState(false);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const userData = await getCurrentUser();
+      if (userData) {
+        setUser(userData as IJwtPayload);
+      } else {
+        clearUser();
+      }
+      setHasFetched(true);
+    };
+
+    if (!user && !hasFetched) fetchUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user]);
+
+  return { user, setUser, clearUser };
+};
+

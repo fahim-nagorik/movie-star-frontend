@@ -14,7 +14,7 @@ export function PopularCard({ media }: IPopularCardProps) {
 
   return (
     <Card 
-      className="overflow-hidden hover:shadow-lg transition-all cursor-pointer group"
+      className="overflow-hidden hover:shadow-lg transition-all cursor-pointer group bg-card border-border"
       onClick={() => router.push(`/media/${media.id}`)}
     >
       <div className="relative aspect-[2/3] overflow-hidden">
@@ -31,7 +31,7 @@ export function PopularCard({ media }: IPopularCardProps) {
           <Star className="text-yellow-500 fill-yellow-500 size-4" />
           <span className="text-sm text-muted-foreground">{media.rating}/10</span>
         </div>
-        <h3 className="font-semibold line-clamp-2 group-hover:text-primary transition-colors">
+        <h3 className="font-semibold line-clamp-2 text-foreground group-hover:text-primary transition-colors">
           {media.title}
         </h3>
         <p className="text-xs text-muted-foreground">{media.releaseYear}</p>

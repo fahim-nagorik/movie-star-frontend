@@ -3,6 +3,8 @@
 import { config } from "@/config/envConfig";
 import { cookies } from "next/headers";
 import { FieldValues } from "react-hook-form";
+import { jwtDecode } from "jwt-decode";
+import { IJwtPayload } from "@/app/types/jwt.type";
 
 export const loginUser = async (userData: FieldValues) => {
   try {
@@ -27,6 +29,15 @@ export const loginUser = async (userData: FieldValues) => {
         httpOnly: config.token.refreshHttpOnly,
         maxAge: config.token.refreshMaxAge,
       });
+
+      // Decode token to get user role for redirect
+      try {
+        const decoded = jwtDecode<IJwtPayload>(result.data.accessToken);
+        result.userRole = decoded.role;
+      } catch (decodeError) {
+        // If decode fails, continue without role
+        console.error("Failed to decode token:", decodeError);
+      }
     }
 
     return result;

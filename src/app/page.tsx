@@ -1,3 +1,5 @@
+"use client";
+
 import Navigation from "@/components/shared/navbar/Navbar";
 import Footer from "@/components/shared/footer/Footer";
 import ExtraSection from "@/components/modules/home/ExtraSection";
@@ -5,14 +7,18 @@ import RecommendedSection from "@/components/modules/home/RecommendedSection";
 import TopRatedSection from "@/components/modules/home/TopRatedSection";
 import TrendingSection from "@/components/modules/home/TrendingSection";
 import { HomeBannerCarousel } from "@/components/shared/carousel/HomeBannerCarousel";
-import { getPublicData } from "@/services/core/getPublicData";
-import React from "react";
+import {
+  useHomeBannerQuery,
+  useTrendingMediaQuery,
+  useHighestRatedMediaQuery,
+  useRecommendedMediaQuery,
+} from "@/hooks/queries/usePublicMediaQuery";
 
-const HomePage = async () => {
-  const bannerMedia = await getPublicData("media/home-banner");
-  const trendingMedia = await getPublicData("media/trending");
-  const popularMedia = await getPublicData("media/hightest-rated");
-  const recommendedMedia = await getPublicData("media/admin-selected");
+const HomePage = () => {
+  const { data: bannerMedia, isLoading: isLoadingBanner } = useHomeBannerQuery();
+  const { data: trendingMedia, isLoading: isLoadingTrending } = useTrendingMediaQuery();
+  const { data: popularMedia, isLoading: isLoadingPopular } = useHighestRatedMediaQuery();
+  const { data: recommendedMedia, isLoading: isLoadingRecommended } = useRecommendedMediaQuery();
 
   return (
     <div className="min-h-screen bg-background">

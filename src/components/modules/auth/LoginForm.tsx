@@ -18,6 +18,10 @@ import { useRouter } from "next/navigation";
 import { loginUser } from "@/services/auth/login";
 import { toast } from "sonner";
 import AuthBottomPart from "./AuthBottomPart";
+import { useUserStore } from "@/stores/auth";
+import { jwtDecode } from "jwt-decode";
+import { IJwtPayload } from "@/app/types/jwt.type";
+import { getCurrentUser } from "@/services/auth/getCurrentUser";
 
 interface ILoginFormProps {
   redirect?: string;
@@ -28,6 +32,7 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
   const [showPass, setShowPass] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const router = useRouter();
+  const { setUser } = useUserStore();
 
   const form = useForm({
     resolver: zodResolver(loginUserSchema),
@@ -44,12 +49,41 @@ const LoginForm = ({ redirect, cleanup }: ILoginFormProps) => {
     try {
       const res = await loginUser(data);
       if (res.success) {
-        const roleBasedPath = "/";
+        // Get user info from token (either from response or cookies)
+        try {
+          let decoded: IJwtPayload | null = null;
+          
+          // Try to get token from response first
+          if (res.data?.accessToken) {
+            decoded = jwtDecode<IJwtPayload>(res.data.accessToken);
+          } else {
+            // If not in response, get from cookies (wait a bit for cookie to be set)
+            await new Promise((resolve) => setTimeout(resolve, 100));
+            const userData = await getCurrentUser();
+            if (userData) {
+              decoded = userData as IJwtPayload;
+            }
+          }
+          
+          if (decoded) {
+            setUser(decoded);
+            
+            // Redirect based on user role
+            let roleBasedPath = "/dashboard/user";
+            if (decoded.role === "ADMIN") {
+              roleBasedPath = "/dashboard/admin/movies";
+            }
 
-        const redirecUrl = redirect || roleBasedPath;
-
-        router.push(redirecUrl);
-        toast.success(res.message);
+            const redirectUrl = redirect || roleBasedPath;
+            router.push(redirectUrl);
+            toast.success(res.message);
+          } else {
+            toast.error("Failed to get user information");
+          }
+        } catch (decodeError) {
+          console.error("Failed to decode token:", decodeError);
+          toast.error("Failed to decode user information");
+        }
       } else {
         toast.error(res.message);
       }

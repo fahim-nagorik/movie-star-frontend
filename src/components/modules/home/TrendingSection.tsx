@@ -16,7 +16,7 @@ const TrendingSection = ({ medias }: ITrendingSectionProps) => {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold">
+        <h2 className="text-lg md:text-xl lg:text-2xl xl:text-3xl font-bold text-foreground">
           Most Popular Ones
         </h2>
         <Link href="/movies">

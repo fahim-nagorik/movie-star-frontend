@@ -16,25 +16,17 @@ import {
 
 import { useRouter } from "next/navigation";
 import { logOut } from "@/services/auth/logOut";
-import { useEffect, useState } from "react";
-import { getCurrentUser } from "@/services/auth/getCurrentUser";
+import { useHydrateUser } from "@/hooks/useHydrateUser";
 import { toast } from "sonner";
 
 export function AvatarDropDown() {
   const router = useRouter();
-  const [user, setUser] = useState<any>(null);
-
-  useEffect(() => {
-    const fetchUser = async () => {
-      const currentUser = await getCurrentUser();
-      setUser(currentUser);
-    };
-    fetchUser();
-  }, []);
+  const { user, clearUser } = useHydrateUser();
 
   const handleLogout = async () => {
     const result = await logOut();
     if (result.success) {
+      clearUser();
       toast.success(result.message);
       router.push("/");
     }
