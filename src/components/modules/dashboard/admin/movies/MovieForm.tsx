@@ -71,7 +71,7 @@ const movieSchema = z.object({
   discount: z.number().min(0).optional(),
   discountType: z.enum(["percentage", "fixed"]).optional(),
   discountExpiry: z.string().optional(),
-  isActive: z.boolean().default(true),
+  isActive: z.boolean(),
 });
 
 type MovieFormData = z.infer<typeof movieSchema>;

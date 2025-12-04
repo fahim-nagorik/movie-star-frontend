@@ -3,7 +3,8 @@ import { useBaseMutation } from "./base/useBaseMutation";
 import { QUERY_CONFIG } from "./base/queryConfig";
 import { useQueryClient } from "@tanstack/react-query";
 import { FieldValues } from "react-hook-form";
-import { IMedia, IMeta } from "@/types";
+import { IMedia } from "@/types/media";
+import { IMeta } from "@/types/common";
 
 // Interface for all movies response
 export interface IAllMoviesResponse {

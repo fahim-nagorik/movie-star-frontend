@@ -86,12 +86,11 @@ pnpm install
 ```
 
 2. Set up environment variables:
-Create a `.env.local` file in the `frontend` directory:
-```env
-NEXT_PUBLIC_BASE_API_URL=http://localhost:5000/api/v1
-NEXT_PUBLIC_BASE_URL=http://localhost:3000
-NODE_ENV=development
+Create a `.env.local` file in the `frontend` directory by copying `.env.example`:
+```bash
+cp .env.example .env.local
 ```
+Then edit `.env.local` and fill in your actual values. See `.env.example` for all required variables:
 
 3. Start the development server:
 ```bash

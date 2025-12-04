@@ -43,8 +43,22 @@ export const usePublicMovieSearchQuery = (params: SearchParams) => {
 
   const endpoint = `media/search?${queryParams.toString()}`;
 
+  // Create a serializable key for the query
+  const queryKey = [
+    "media",
+    "search",
+    params.page || 1,
+    params.limit || 20,
+    params.searchTerm || "",
+    params.genre?.join(",") || "",
+    params.streamingPlatform?.join(",") || "",
+    params.priceType || "",
+    params.minRating || "",
+    params.minYear || "",
+  ];
+
   return useBaseQuery<SearchResponse>({
-    queryKey: ["media", "search", params],
+    queryKey,
     endpoint,
     context: "movie search",
     requiresAuth: false,
