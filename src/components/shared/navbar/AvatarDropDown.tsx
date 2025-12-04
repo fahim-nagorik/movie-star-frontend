@@ -49,7 +49,7 @@ export function AvatarDropDown() {
         sideOffset={4}
       >
         <DropdownMenuLabel className="flex flex-col gap-0.5">
-          <span className="uppercase">{user?.name}</span>
+          <span className="uppercase text-foreground">{user?.name}</span>
           <span className="text-xs text-muted-foreground">{user?.email}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
@@ -63,10 +63,11 @@ export function AvatarDropDown() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem
-          className="text-red-600 cursor-pointer"
+          variant="destructive"
+          className="cursor-pointer"
           onClick={handleLogout}
         >
-          <LogOut className="text-red-600" /> <span>Log Out</span>
+          <LogOut /> <span>Log Out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
