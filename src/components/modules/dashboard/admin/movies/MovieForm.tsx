@@ -91,7 +91,8 @@ export function MovieForm({ movieId }: MovieFormProps) {
 
   const isNew = !movieId || movieId === "new";
   const { data: movieData, isLoading: loading } = useGetMovieByIdQuery(
-    isNew ? "" : movieId
+    isNew ? "" : movieId,
+    !isNew // Only enable query when editing (not creating new)
   );
   const createMutation = useCreateMovieMutation();
   const updateMutation = useUpdateMovieMutation();

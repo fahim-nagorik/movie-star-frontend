@@ -31,12 +31,12 @@ export const useGetAllMoviesQuery = (
 };
 
 // Query for getting single movie by ID (admin)
-export const useGetMovieByIdQuery = (id: string) => {
+export const useGetMovieByIdQuery = (id: string, enabled: boolean = true) => {
   return useAuthQuery<IMedia>({
     queryKey: ["admin", "movies", "single", id],
     endpoint: `/api/admin/movies/${id}`,
     context: "Single Movie",
-    enabled: !!id,
+    enabled: enabled && !!id && id !== "",
     queryConfig: QUERY_CONFIG.STANDARD,
   });
 };

@@ -11,33 +11,38 @@ interface AdminLayoutProps {
 }
 
 export function AdminLayout({ children }: AdminLayoutProps) {
-  const { user } = useHydrateUser();
+  const { user, isLoading } = useHydrateUser();
   const router = useRouter();
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
-    const checkAccess = async () => {
-      // Wait a bit for user to be hydrated
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    // Don't check access until user data is loaded
+    if (isLoading) {
+      return;
+    }
 
+    const checkAccess = () => {
       if (user) {
         if (user.role !== "ADMIN") {
           router.push("/dashboard/user");
           toast.error("Access denied. Admin only.");
+          setIsChecking(false);
         } else {
           setIsChecking(false);
         }
       } else {
-        // If no user, redirect to login
+        // If no user after loading, redirect to login
         router.push("/login");
         toast.error("Please login to access admin panel.");
+        setIsChecking(false);
       }
     };
 
     checkAccess();
-  }, [user, router]);
+  }, [user, isLoading, router]);
 
-  if (isChecking || !user || user.role !== "ADMIN") {
+  // Show loading while fetching user data or checking access
+  if (isLoading || isChecking) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
@@ -45,6 +50,11 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
       </div>
     );
+  }
+
+  // If no user or not admin after loading, don't render (redirect is happening)
+  if (!user || user.role !== "ADMIN") {
+    return null;
   }
 
   return (

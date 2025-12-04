@@ -7,10 +7,12 @@ import { getCurrentUser } from "@/services/auth/getCurrentUser";
 
 export const useHydrateUser = () => {
   const { user, setUser, clearUser } = useUserStore();
+  const [isLoading, setIsLoading] = useState(true);
   const [hasFetched, setHasFetched] = useState(false);
 
   useEffect(() => {
     const fetchUser = async () => {
+      setIsLoading(true);
       const userData = await getCurrentUser();
       if (userData) {
         setUser(userData as IJwtPayload);
@@ -18,12 +20,17 @@ export const useHydrateUser = () => {
         clearUser();
       }
       setHasFetched(true);
+      setIsLoading(false);
     };
 
-    if (!user && !hasFetched) fetchUser();
+    if (!hasFetched) {
+      fetchUser();
+    } else {
+      setIsLoading(false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, []);
 
-  return { user, setUser, clearUser };
+  return { user, setUser, clearUser, isLoading };
 };
 

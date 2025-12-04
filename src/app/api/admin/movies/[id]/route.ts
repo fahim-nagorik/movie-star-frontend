@@ -4,7 +4,7 @@ import { config } from "@/config/envConfig";
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
     const cookieStore = await cookies();
@@ -17,8 +17,19 @@ export async function GET(
       );
     }
 
+    // Handle both Promise and direct params (Next.js 15 compatibility)
+    const resolvedParams = await Promise.resolve(params);
+    const movieId = resolvedParams.id;
+
+    if (!movieId) {
+      return NextResponse.json(
+        { success: false, message: "Movie ID is required" },
+        { status: 400 }
+      );
+    }
+
     const res = await fetch(
-      `${config.backend.baseUrl}/media/single/${params.id}`,
+      `${config.backend.baseUrl}/media/single/${movieId}`,
       {
         method: "GET",
         headers: {
@@ -47,7 +58,7 @@ export async function GET(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
     const cookieStore = await cookies();
@@ -60,9 +71,20 @@ export async function PATCH(
       );
     }
 
+    // Handle both Promise and direct params (Next.js 15 compatibility)
+    const resolvedParams = await Promise.resolve(params);
+    const movieId = resolvedParams.id;
+
+    if (!movieId) {
+      return NextResponse.json(
+        { success: false, message: "Movie ID is required" },
+        { status: 400 }
+      );
+    }
+
     const formData = await request.formData();
 
-    const res = await fetch(`${config.backend.baseUrl}/media/${params.id}`, {
+    const res = await fetch(`${config.backend.baseUrl}/media/${movieId}`, {
       method: "PATCH",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -89,7 +111,7 @@ export async function PATCH(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
     const cookieStore = await cookies();
@@ -102,7 +124,18 @@ export async function DELETE(
       );
     }
 
-    const res = await fetch(`${config.backend.baseUrl}/media/${params.id}`, {
+    // Handle both Promise and direct params (Next.js 15 compatibility)
+    const resolvedParams = await Promise.resolve(params);
+    const movieId = resolvedParams.id;
+
+    if (!movieId) {
+      return NextResponse.json(
+        { success: false, message: "Movie ID is required" },
+        { status: 400 }
+      );
+    }
+
+    const res = await fetch(`${config.backend.baseUrl}/media/${movieId}`, {
       method: "DELETE",
       headers: {
         "Content-Type": "application/json",

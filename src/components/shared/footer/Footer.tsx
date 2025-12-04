@@ -27,12 +27,13 @@ export default function Footer() {
         <Separator className="my-8" />
 
         {/* Modern Bottom Section */}
-        <div className="flex flex-col md:flex-row justify-center items-center">
-          <div className="flex items-center space-x-6">
-            <p className="text-muted-foreground text-sm">
-              Copyright © {new Date().getFullYear()} Movie Star. All Rights Reserved
-            </p>
-          </div>
+        <div className="flex flex-col justify-center items-center gap-2">
+          <p className="text-muted-foreground text-sm">
+            Copyright © {new Date().getFullYear()} Movie Star. All Rights Reserved
+          </p>
+          <p className="text-muted-foreground text-sm">
+            A product of <span className="font-semibold text-foreground">Nagorik Technologies Ltd.</span>
+          </p>
         </div>
       </div>
     </footer>

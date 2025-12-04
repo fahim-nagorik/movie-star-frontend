@@ -9,18 +9,21 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user } = useHydrateUser();
+  const { user, isLoading } = useHydrateUser();
   const router = useRouter();
   const [isChecking, setIsChecking] = useState(true);
 
   useEffect(() => {
-    const checkAccess = async () => {
-      // Wait a bit for user to be hydrated
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      
+    // Don't check access until user data is loaded
+    if (isLoading) {
+      return;
+    }
+
+    const checkAccess = () => {
       if (!user) {
-        // If no user, redirect to login
+        // If no user after loading, redirect to login
         router.push("/login");
+        setIsChecking(false);
         return;
       }
 
@@ -28,9 +31,10 @@ export default function DashboardLayout({
     };
 
     checkAccess();
-  }, [user, router]);
+  }, [user, isLoading, router]);
 
-  if (isChecking || !user) {
+  // Show loading while fetching user data or checking access
+  if (isLoading || isChecking) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
@@ -38,6 +42,11 @@ export default function DashboardLayout({
         </div>
       </div>
     );
+  }
+
+  // If no user after loading, don't render (redirect is happening)
+  if (!user) {
+    return null;
   }
 
   return <>{children}</>;
