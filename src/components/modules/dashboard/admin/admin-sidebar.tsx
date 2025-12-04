@@ -64,6 +64,12 @@ export function AdminSidebar() {
         </nav>
 
         <div className="mt-auto space-y-2">
+          <Link href="/">
+            <Button variant="ghost" className="w-full justify-start">
+              <Home className="mr-2 h-4 w-4" />
+              Go to Home
+            </Button>
+          </Link>
           <div className="flex items-center justify-between px-2 py-1">
             <span className="text-sm text-muted-foreground">Theme</span>
             <ThemeToggle />
